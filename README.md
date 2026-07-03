@@ -8,27 +8,147 @@ WS Register is a comprehensive multi-client Android app for workshop Service Adv
 
 ## Architecture
 
+### Android Architecture
+
+The Android app follows a clean architecture pattern with clear separation of concerns:
+
 ```
-WS_Master Sheet (Central Google Sheet)
-├── DeviceAuth tab      → All registered devices across all clients
-├── AppConfig tab       → Per-client config (SheetID, SheetName, Prefix, etc.)
-├── PortalUsers tab     → Web portal user authentication
-└── WS_Master_Sheet    → Main job card data (single sheet architecture)
-
-Web Portals (Google Apps Script)
-├── Home Page          → Portal entry point
-├── EDP Billing Portal → Invoice and billing management
-└── Cashier Portal    → Payment collection and receipts
-
-Client Sheet (Optional - for dropdowns only)
-├── Masters tab         → Dropdown data: ServiceType, ModelName, VAS, Technician, etc.
-└── JC_* tabs         → Legacy monthly JC tabs (deprecated)
-
-Central GAS Web App
-├── Android API Routes → auth, getDropdowns, saveJC, updateJC, overrideJC, getJCList, getJCDetail
-├── Portal Routes     → serveHomePage, serveEDPPortal, serveCashierPortal
-└── Portal Actions   → getEDPList, submitBilling, getCashierList, submitPayment
+app/src/main/java/com/wsregister/
+├── config/                    ← Configuration Engine Layer
+│   ├── ConfigEngine.kt       ← Central engine for UI rules and validation
+│   ├── ConfigRepository.kt   ← Abstraction layer for configuration storage
+│   ├── ConfigDatabase.kt     ← Room database for local caching
+│   ├── ConfigDao.kt          ← Data access objects
+│   ├── ConfigEntities.kt     ← Room entities
+│   ├── ConfigDtos.kt         ← Data transfer objects
+│   ├── ConfigSyncManager.kt  ← Best-effort sync manager
+│   ├── ConfigPrefs.kt        ← SharedPreferences for metadata
+│   ├── ConfigEngineFlags.kt  ← Master kill-switch
+│   └── ConfigScreens.kt      ← Screen constants
+├── data/
+│   ├── api/
+│   │   └── ApiService.kt     ← HTTP client and repository
+│   └── model/
+│       └── Models.kt         ← Data classes
+├── ui/
+│   ├── auth/
+│   │   └── AuthActivity.kt   ← Registration and login
+│   ├── dashboard/
+│   │   ├── DashboardActivity.kt
+│   │   └── JcAdapters.kt
+│   ├── intake/
+│   │   ├── IntakeActivity.kt
+│   │   └── IntakeDetailActivity.kt
+│   ├── jc/
+│   │   ├── JcFormActivity.kt ← JC creation with ConfigEngine integration
+│   │   ├── JcDetailActivity.kt
+│   │   └── addons/
+│   │       └── AddonAdapters.kt
+│   ├── supervisor/
+│   │   ├── SupervisorActivity.kt
+│   │   └── SupervisorAdapter.kt
+│   └── report/
+│       ├── ReportDashboardActivity.kt
+│       ├── ReportDashboardViewModel.kt
+│       └── UnpaidAdapter.kt
+└── utils/
+    ├── SessionManager.kt     ← Session management
+    ├── AddonResolver.kt      ← Dynamic addon resolution
+    └── DateFilterHelper.kt   ← Date filtering utilities
 ```
+
+**Key Patterns:**
+- **Repository Pattern**: ApiService.kt acts as repository for backend communication
+- **Configuration Engine**: ConfigEngine provides dynamic UI rules with AND-only restriction logic
+- **Room Database**: Local caching of configuration data for offline resilience
+- **Fire-and-forget Sync**: Configuration loading is non-blocking during login
+- **Backward Compatibility**: ConfigEngineFlags.isEnabled defaults to false for legacy behavior
+
+### Google Apps Script Architecture
+
+The GAS backend provides a unified API for both Android and web portals:
+
+```
+GAS/Code.gs
+├── Constants & Setup
+│   ├── MASTER_SHEET_ID        ← Central sheet identifier
+│   └── Cache initialization
+├── Authentication
+│   ├── registerDevice()       ← Device registration
+│   ├── validateSession_()     ← Session validation
+│   └── generateSessionToken_() ← Token generation
+├── Android API Routes
+│   ├── auth                   ← Login endpoint
+│   ├── getDropdowns           ← Master data fetch
+│   ├── saveJC                 ← Create job card
+│   ├── updateJC               ← Update job card
+│   ├── overrideJC             ← Admin override
+│   ├── getJCList              ← List job cards
+│   ├── getJCDetail            ← Job card details
+│   └── loadConfiguration_     ← Configuration engine data
+├── Portal Routes
+│   ├── serveHomePage()        ← Portal entry
+│   ├── serveEDPPortal()       ← EDP billing portal
+│   └── serveCashierPortal()   ← Cashier portal
+├── Portal Actions
+│   ├── getEDPList()           ← Billing list
+│   ├── submitBilling()        ← Submit invoice
+│   ├── getCashierList()       ← Payment list
+│   └── submitPayment()        ← Submit payment
+└── Dashboard Actions
+    ├── getDashboardData()     ← Dashboard analytics
+    └── sendDayCloseEmail()    ← Daily reports
+```
+
+**Key Features:**
+- **Session-based Auth**: 8-hour session tokens with role-based access
+- **Multi-tenant Routing**: All operations routed by SheetID from AppConfig
+- **Security Logging**: All access attempts logged for audit
+- **Cache Layer**: 3-hour cache for frequently accessed data
+- **Error Handling**: Comprehensive error responses with clear messages
+
+### Google Sheets Architecture
+
+The system uses a two-tier sheet architecture:
+
+**WS_Master Sheet (Central)**
+- `DeviceAuth`: Device registration and approval workflow
+- `AppConfig`: Per-client configuration (SheetID, prefixes, tab names)
+- `PortalUsers`: Web portal user authentication
+- `WS_Master_Sheet`: Main job card data (single sheet architecture)
+- `BillingData`: Invoice and billing records
+- `CashData`: Payment and receipt records
+
+**Client Sheets (Per Workshop)**
+- `Masters`: Dropdown data (ServiceType, ModelName, VAS, Technician, etc.)
+- `JC_*`: Monthly job card tabs (optional, for legacy support)
+
+**Sheet Rotation:**
+- Admin changes `SheetName` in AppConfig to rotate monthly
+- GAS auto-creates new tab with headers if missing
+- All historical data preserved in WS_Master_Sheet
+
+### Multi Client Design
+
+The system supports multiple workshops from a single deployment:
+
+**Per-Client Configuration:**
+- Unique `ClientCode` (e.g., WS001, WS002)
+- Unique `AppCode` for device registration
+- Separate Google Sheet for dropdown masters
+- Separate job card tabs
+- Independent user management
+
+**Shared Infrastructure:**
+- Single deployed GAS URL
+- Single WS_Master Sheet for device auth and config
+- Single Android app package
+- Session tokens scoped by client
+
+**Data Isolation:**
+- All operations routed by SheetID
+- Users see only their client's data
+- Portal access restricted by ClientCode
 
 ---
 
@@ -51,6 +171,77 @@ Central GAS Web App
 - **Indian Date Format**: DD/MM/YYYY for UI, DD-MMM-YY for storage
 - **One-Time Operations**: Billing and payment cannot be edited after submission
 - **Responsive Design**: Works on desktop and mobile browsers
+
+### Dynamic Configuration Engine
+
+The Configuration Engine enables server-side control of UI behavior without app updates:
+
+**Core Components:**
+- `ConfigEngine.kt`: Central engine for applying UI rules and validation
+- `ConfigRepository.kt`: Abstraction layer between ConfigEngine and storage
+- `ConfigDatabase.kt`: Room database for local caching
+- `ConfigSyncManager.kt`: Best-effort synchronization from Master Sheet
+
+**Capabilities:**
+- **Visibility Control**: Dynamically hide/show fields based on role and screen
+- **Editability Control**: Dynamically enable/disable fields
+- **Caption Override**: Change field labels/hints dynamically
+- **Validation Rules**: Server-side validation rules applied client-side
+
+**AND-Only Restriction Logic:**
+```
+Final Visible  = ExistingVisible AND ConfigVisible
+Final Editable = ExistingEditable AND ConfigEditable
+```
+Configuration can only ADD restrictions, never relax existing business rules.
+
+**Backward Compatibility:**
+- `ConfigEngineFlags.isEnabled` defaults to `false`
+- If disabled or fails, app falls back to legacy hardcoded behavior
+- Non-blocking sync during login (fire-and-forget)
+
+### Dynamic Addons
+
+The system supports dynamic addon rendering based on configuration:
+
+**AddonResolver:**
+- Resolves which addons should be displayed for a given job card
+- Filters addons based on vehicle type, service type, and configuration
+- Supports category-based grouping (e.g., Exterior, Interior, Mechanical)
+
+**AddonAdapters:**
+- RecyclerView adapter for addon chips
+- Supports multiple selection
+- Category headers for organized display
+- Real-time price calculation
+
+**Integration:**
+- Addons resolved before form display
+- Selected addons included in JC payload
+- Prices calculated dynamically
+
+### User Approval Workflow
+
+Device registration requires admin approval:
+
+**Registration Flow:**
+1. Advisor enters: Full Name, Mobile, App Access Code
+2. App validates code against AppConfig
+3. Creates PENDING row in DeviceAuth tab
+4. Admin reviews registration in WS_Master Sheet
+5. Admin changes Status to APPROVED
+6. Advisor re-taps Register → gains access immediately
+
+**Role Assignment:**
+- Default role: ADVISOR
+- Admin can change to FLOOR_SUPERVISOR or ADMIN
+- Role changes take effect on next login
+
+**Portal User Workflow:**
+- Admin adds user to PortalUsers tab
+- User logs in with Google account
+- Role-based access (EDP or CASHIER)
+- Active flag enables/disables access
 
 ---
 
@@ -133,14 +324,17 @@ All dropdown data in separate columns (row 1 = header, rows 2+ = values):
 
 ---
 
-## Android App — Project Setup
+## Build Instructions
 
-### Requirements
+### Android App
+
+**Requirements:**
 - Android Studio Hedgehog or newer
 - Android SDK 24+ (Android 7.0)
 - Kotlin 1.9+
+- Gradle 8.0+
 
-### Build Steps
+**Build Steps:**
 ```bash
 # Clone or extract the project
 cd WSRegister
@@ -151,14 +345,124 @@ cd WSRegister
 # Sync Gradle
 # Build → Make Project
 
+# Configure API URL
+# Edit app/src/main/java/com/wsregister/data/api/ApiService.kt
+# Set BASE_URL to your deployed GAS Web App URL
+
 # Run on device or emulator
+# Run → Run 'app'
 ```
 
-### Dependencies (auto-downloaded via Gradle)
+**Debug Build:**
+```bash
+./gradlew assembleDebug
+```
+
+**Release Build:**
+```bash
+./gradlew assembleRelease
+```
+
+**Dependencies (auto-downloaded via Gradle):**
 - Material Components 1.11.0
 - Kotlin Coroutines 1.7.3
 - Gson 2.10.1
 - AndroidX RecyclerView, SwipeRefreshLayout, Lifecycle
+- Room Database 2.6.1
+- Flexbox 3.0.0
+- Mockito 5.8.0 (testing)
+
+### Google Apps Script
+
+**Requirements:**
+- Google Account with access to Google Sheets
+- Google Apps Script project
+
+**Deployment Steps:**
+1. Open [script.google.com](https://script.google.com)
+2. Create a new project
+3. Paste the contents of `GAS/Code.gs`
+4. Replace `MASTER_SHEET_ID` (line 5) with your WS_Master Sheet ID
+5. Click **Deploy → New Deployment**
+   - Type: **Web App**
+   - Execute as: **Me**
+   - Who has access: **Anyone**
+6. Copy the Web App URL
+7. Configure this URL in Android App's ApiService (BASE_URL)
+8. Test the deployment by accessing the URL with `?page=home`
+
+**Versioning:**
+- Use semantic versioning for releases
+- Update version number in GAS before redeploying
+- Keep a backup of previous deployments
+
+## Deployment Instructions
+
+### Android App Deployment
+
+**Play Store Deployment:**
+1. Generate signed APK/AAB:
+   ```bash
+   ./gradlew assembleRelease
+   ```
+2. Sign the APK/AAB with your keystore
+3. Upload to Google Play Console
+4. Complete store listing and screenshots
+5. Submit for review
+
+**Internal Testing:**
+1. Generate debug APK:
+   ```bash
+   ./gradlew assembleDebug
+   ```
+2. Share APK file with testers
+3. Enable "Install from unknown sources" on test devices
+
+**Configuration:**
+- Set `BASE_URL` in ApiService.kt before building
+- Ensure `ConfigEngineFlags.isEnabled` is set appropriately
+- Test with both enabled and disabled ConfigEngine
+
+### Google Apps Script Deployment
+
+**Production Deployment:**
+1. Test thoroughly in development environment
+2. Update MASTER_SHEET_ID to production sheet
+3. Deploy as Web App with "Anyone" access
+4. Update Android app BASE_URL
+5. Monitor execution logs for errors
+
+**Version Management:**
+- Keep track of deployed versions
+- Test new versions in a separate script project first
+- Maintain backward compatibility with Android app versions
+
+**Monitoring:**
+- Check GAS execution logs regularly
+- Monitor quota usage
+- Set up alerts for script failures
+
+### Google Sheets Setup
+
+**Initial Setup:**
+1. Create WS_Master Sheet
+2. Create required tabs (DeviceAuth, AppConfig, PortalUsers, WS_Master_Sheet, BillingData, CashData)
+3. Add headers to each tab
+4. Share sheet with GAS service account
+5. Configure AppConfig for first client
+
+**Client Onboarding:**
+1. Create client-specific Google Sheet
+2. Add Masters tab with dropdown data
+3. Add row to AppConfig in WS_Master Sheet
+4. Generate unique ClientCode and AppCode
+5. Share client sheet with GAS service account
+
+**Maintenance:**
+- Rotate job card tabs monthly (if using monthly tabs)
+- Review and approve device registrations
+- Monitor sheet size and performance
+- Archive old data periodically
 
 ---
 
