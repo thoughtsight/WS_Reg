@@ -1,0 +1,69 @@
+WS Master Sheet Setup Instructions
+
+IMPORTANT: Create the following tabs in your Google Sheet with EXACT column names as shown below.
+
+=====================================
+TAB 1: DeviceAuth
+=====================================
+Column Headers (copy exactly):
+DeviceId,UserName,Mobile,ClientCode,WS,Role,Status,AppCode,RegisteredAt
+
+Example Row:
+android_device_123,John Doe,9876543210,WS001,Downtown Service Center,ADVISOR,APPROVED,123456,09/04/2026 10:30
+
+=====================================
+TAB 2: AppConfig
+=====================================
+Column Headers (copy exactly):
+ClientCode,Client,WS,Prefix,DmsPrefix,Code,SheetID,SheetName,BillTabName,CashTabName
+
+Example Row 1:
+WS001,Main Workshop,Downtown Service Center,WS-APR,DMS-APR,123456,,JC_Apr2026,Billing,Payments
+
+Example Row 2:
+WS002,Branch Workshop,North Branch,WS-APR,DMS-APR,789012,,JC_Apr2026,Billing_North,Payments_North
+
+=====================================
+TAB 3: PortalUsers
+=====================================
+Column Headers (copy exactly):
+Email,Role,ClientCode,Name,Active
+
+Example Row:
+user@gmail.com,EDP,WS001,Jane Smith,TRUE
+
+=====================================
+TAB 4: WS_Master_Sheet
+=====================================
+Column Headers (copy exactly):
+JcNo,PartyName,Mobile,VehicleReg,ServiceType,ModelName,VAS,GstParty,EW,AMC,IConnect,Estimate,SpecialNote,Complaint,AdvisorName,AdvisorMobile,ClientCode,Prefix,DmsJcNo,Technician,JcDate,FloorSupervisor,AddlEstimate,AddlEstNotes,TotalEstimate,PendingReason,FinalInspection,FinalInspectionAt,FinalInspectionBy,JcStatus,Section1Locked,Section2Locked,Section3Locked,Section2LockedAt,Section2LockedBy,LastOverriddenBy,LastOverriddenAt,CreatedAt
+
+Example Row:
+WS-APR_090426_0001,Customer Name,9876543210,MH01AB1234,General Service,Swift,YES,NO,YES,NO,YES,5000,Floor note,Engine noise,John Doe,9876543210,WS001,WS-APR,DMS-APR-12345,Rahul,09/04/2026,Suresh,500,Extra parts needed,5500,Parts Awaited,OK,09/04/2026 15:30,Suresh,OPEN,TRUE,TRUE,FALSE,09/04/2026 14:00,John Doe,,,09/04/2026 10:00
+
+=====================================
+TAB 5: Billing (or your BillTabName)
+=====================================
+Column Headers (copy exactly):
+Hirise JC No.,Party Name,SR Type,Bill No.,Bill Date,Bill Rs.,Taxable,Tax Amount,Total Amount,Bill Type,Remarks,SubmittedBy,SubmittedAt
+
+Example Row:
+WS-APR_090426_0001,Customer Name,General Service,BILL-001,09/04/2026,5500,YES,990,6490,Taxable,Standard billing,Jane Smith,09/04/2026 16:00
+
+=====================================
+TAB 6: Payments (or your CashTabName)
+=====================================
+Column Headers (copy exactly):
+Hirise JC No.,Party Name,Service Type,Total Due Rs.,Bill Rs.,Liability Rs.,Receipt NO.,Receipt Date,Receipt Rs.,Mode of Payment,Diff. Rs.,Gate Pass,Remarks,CollectedBy,CollectedAt
+
+Example Row:
+WS-APR_090426_0001,Customer Name,General Service,6490,6490,0,REC-001,09/04/2026,6490,Cash,0,09/04/2026,Payment complete,Cashier Name,09/04/2026 17:00
+
+=====================================
+SETUP STEPS:
+1. Open your Google Sheet
+2. Create 6 tabs with names: DeviceAuth, AppConfig, PortalUsers, WS_Master_Sheet, Billing, Payments
+3. Copy column headers exactly as shown above (no spaces, exact spelling)
+4. Add example data if needed for testing
+5. Update AppConfig with your actual values
+6. Share sheet with your Google Apps Script account

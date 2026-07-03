@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_primary">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/color_primary"
+            android:theme="@style/Theme.WSRegister.Toolbar"
+            app:popupTheme="@style/Theme.WSRegister.PopupOverlay"/>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        android:padding="12dp"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <ProgressBar
+                android:id="@+id/progressDropdowns"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:visibility="gone"/>
+
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:visibility="gone"/>
+
+            <!-- ═══════════════════════════════════════
+                 SECTION 1 — Customer & Vehicle Details
+                 ═══════════════════════════════════════ -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardSection1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="4dp"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <!-- Section Header -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:layout_marginBottom="12dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="① Customer &amp; Vehicle"
+                            android:textSize="16sp" android:textStyle="bold" android:textColor="@color/color_primary"/>
+                    </LinearLayout>
+
+                    <TextView android:id="@+id/tvGeneratedJcNo"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:textColor="@color/accent" android:textStyle="bold"
+                        android:textSize="14sp" android:layout_marginBottom="8dp"
+                        android:visibility="gone"/>
+
+                    <!-- Party Name -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:hint="Party Name *" android:layout_marginBottom="10dp"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etPartyName"
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:inputType="textCapWords"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Mobile + Call button -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginBottom="10dp"
+                        android:gravity="center_vertical">
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:hint="Mobile No. *"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/etMobile"
+                                android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:inputType="phone" android:maxLength="10"/>
+                        </com.google.android.material.textfield.TextInputLayout>
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnCall"
+                            android:layout_width="48dp" android:layout_height="48dp"
+                            android:layout_marginStart="8dp"
+                            app:icon="@drawable/ic_call"
+                            style="@style/Widget.MaterialComponents.Button"
+
+                             app:iconSize="22dp"
+                            android:paddingHorizontal="0dp"/>
+                    </LinearLayout>
+
+                    <!-- Vehicle Reg / Frame No -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:hint="Vehicle Reg / Frame No * (9, 10 or 17 chars)"
+                        android:layout_marginBottom="10dp"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etVehicleReg"
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:inputType="textCapCharacters" android:maxLength="17"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+                    <TextView
+                        android:id="@+id/tvVehicleRegHelper"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Invalid registration format"
+                        android:textColor="@color/color_error"
+                        android:textSize="12sp"
+                        android:layout_marginTop="-6dp"
+                        android:layout_marginBottom="10dp"
+                        android:layout_marginStart="14dp"
+                        android:visibility="gone"/>
+
+                    <!-- Service Type -->
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="Service Type *" android:textSize="12sp" android:textColor="@color/text_secondary"/>
+                    <Spinner android:id="@+id/spinnerServiceType"
+                        android:layout_width="match_parent" android:layout_height="48dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/bg_spinner"/>
+
+                    <!-- Model Name -->
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="Model Name *" android:textSize="12sp" android:textColor="@color/text_secondary"/>
+                    <Spinner android:id="@+id/spinnerModelName"
+                        android:layout_width="match_parent" android:layout_height="48dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/bg_spinner"/>
+
+                    <!-- Plate Color -->
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="Plate Color *" android:textSize="12sp" android:textColor="@color/text_secondary"/>
+                    <Spinner android:id="@+id/spinnerPlateColor"
+                        android:layout_width="match_parent" android:layout_height="48dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/bg_spinner"/>
+
+
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:hint="Customer Voice"
+                        android:layout_marginBottom="16dp"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etComplaint"
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:inputType="textMultiLine"
+                            android:minLines="2"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSubmitSection1"
+                        android:layout_width="match_parent" android:layout_height="52dp"
+                        android:text="SUBMIT &amp; LOCK SECTION 1"
+                        android:textSize="15sp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </ScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_edit_section1"
+        android:title="Edit Section 1"
+        android:visible="false"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_edit_section2"
+        android:title="Edit Section 2"
+        android:visible="false"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_final_inspection"
+        android:title="Final Inspection"
+        android:visible="false"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_supervisor_activity"
+        android:title="Supervisor Activity"
+        android:visible="false"
+        app:showAsAction="never" />
+</menu>

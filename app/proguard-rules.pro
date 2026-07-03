@@ -1,0 +1,4 @@
+-keep class com.wsregister.data.model.** { *; }
+-keepclassmembers class com.wsregister.data.model.** { <fields>; }
+-keepattributes Signature, *Annotation*
+-keep class com.google.gson.** { *; }

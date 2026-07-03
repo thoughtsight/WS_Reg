@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_primary">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/color_primary"
+            android:theme="@style/Theme.WSRegister.Toolbar"
+            app:popupTheme="@style/Theme.WSRegister.PopupOverlay"/>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        android:padding="12dp"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <ProgressBar android:id="@+id/progressBar"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="center" android:visibility="gone"/>
+
+            <TextView
+                android:id="@+id/tvClosedBanner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#FFEBEE"
+                android:padding="12dp"
+                android:text="This JC is closed. Changes can only be made from the server."
+                android:textColor="@color/color_error"
+                android:textSize="14sp"
+                android:visibility="gone"/>
+
+            <!-- Header Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                app:cardCornerRadius="12dp" app:cardElevation="4dp" android:layout_marginBottom="10dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical">
+                        <TextView android:id="@+id/tvJcNo"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:textSize="18sp" android:textStyle="bold"
+                            android:textColor="@color/color_primary"/>
+                        <TextView android:id="@+id/tvJcStatus"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textSize="13sp" android:textStyle="bold" android:padding="6dp"/>
+                    </LinearLayout>
+
+                    <!-- Lock status row -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginTop="6dp">
+                        <TextView android:id="@+id/tvS1Lock"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:textSize="11sp" android:gravity="center"
+                            android:textColor="@color/text_secondary"/>
+                        <TextView android:id="@+id/tvS2Lock"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:textSize="11sp" android:gravity="center"
+                            android:textColor="@color/text_secondary"/>
+                        <TextView android:id="@+id/tvS3Lock"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:textSize="11sp" android:gravity="center"
+                            android:textColor="@color/text_secondary"/>
+                    </LinearLayout>
+
+                    <!-- Admin / Floor buttons -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginTop="8dp">
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnAdminOverride"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="✏ Admin Override"
+                            android:layout_marginEnd="4dp" android:visibility="gone"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnFloorUnlock"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="🔓 Floor Unlock"
+                            android:layout_marginStart="4dp" android:visibility="gone"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Section 1 Details -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                app:cardCornerRadius="10dp" app:cardElevation="2dp" android:layout_marginBottom="10dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="14dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="① Customer &amp; Vehicle"
+                        android:textStyle="bold" android:textColor="@color/color_primary"
+                        android:layout_marginBottom="8dp"/>
+
+                    <include layout="@layout/include_detail_row" android:id="@+id/rowPartyName"/>
+                    <!-- Individual row TextViews referenced by ID in code -->
+                    <TextView android:id="@+id/tvPartyName" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:textSize="15sp" android:textStyle="bold"/>
+                    <TextView android:id="@+id/tvMobile" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:textSize="14sp" android:textColor="@color/accent"/>
+                    <TextView android:id="@+id/tvVehicleReg" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:textSize="13sp"/>
+                    <TextView android:id="@+id/tvServiceType" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:textSize="13sp"/>
+                    <TextView android:id="@+id/tvModelName" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:textSize="13sp"/>
+                    <TextView android:id="@+id/tvAddons" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:textSize="13sp" android:layout_marginTop="4dp"/>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginTop="6dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Estimate"
+                            android:textSize="13sp" android:textStyle="bold"/>
+                        <TextView android:id="@+id/tvEstimate" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:textSize="15sp"
+                            android:textStyle="bold" android:textColor="@color/color_primary"/>
+                    </LinearLayout>
+                    <TextView android:id="@+id/tvAdvisor" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:textSize="12sp"
+                        android:textColor="@color/text_secondary"/>
+                    <TextView android:id="@+id/tvCreatedAt" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:textSize="11sp"
+                        android:textColor="@color/text_secondary"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Section 2 Details -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                app:cardCornerRadius="10dp" app:cardElevation="2dp" android:layout_marginBottom="10dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="14dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="② DMS &amp; Technician"
+                        android:textStyle="bold" android:textColor="@color/color_primary"
+                        android:layout_marginBottom="8dp"/>
+
+                    <TextView android:id="@+id/tvDmsJcNo" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:textSize="14sp" android:textStyle="bold"/>
+                    <TextView android:id="@+id/tvTechnician" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:textSize="13sp"/>
+                    <TextView android:id="@+id/tvJcDate" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:textSize="13sp"/>
+                    <TextView android:id="@+id/tvFloorSup" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:textSize="13sp"/>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginTop="6dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Addl. Estimate" android:textSize="13sp"/>
+                        <TextView android:id="@+id/tvAddlEstimate" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:textSize="13sp" android:textStyle="bold"/>
+                    </LinearLayout>
+                    <TextView android:id="@+id/tvAddlNotes" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:textSize="12sp"
+                        android:textColor="@color/text_secondary"/>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="TOTAL ESTIMATE"
+                            android:textSize="14sp" android:textStyle="bold"/>
+                        <TextView android:id="@+id/tvTotalEstimate" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:textSize="16sp"
+                            android:textStyle="bold" android:textColor="@color/color_primary"/>
+                    </LinearLayout>
+
+                    <TextView android:id="@+id/tvPendingReason" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:textSize="13sp"
+                        android:textColor="#E65100" android:layout_marginTop="4dp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Section 3 -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                app:cardCornerRadius="10dp" app:cardElevation="2dp" android:layout_marginBottom="10dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="14dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="③ Final Inspection"
+                        android:textStyle="bold" android:textColor="@color/color_primary"
+                        android:layout_marginBottom="8dp"/>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Status" android:textSize="13sp"/>
+                        <TextView android:id="@+id/tvFinalInspection" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:textSize="15sp" android:textStyle="bold"/>
+                    </LinearLayout>
+                    <TextView android:id="@+id/tvFinalInspectionBy" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:textSize="12sp"
+                        android:textColor="@color/text_secondary"/>
+                    <TextView android:id="@+id/tvFinalInspectionAt" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:textSize="11sp"
+                        android:textColor="@color/text_secondary"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPerformInspection"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="CONFIRM FINAL INSPECTION"
+                        app:icon="@drawable/ic_check"
+                        android:visibility="gone"
+                        style="@style/Widget.MaterialComponents.Button.UnelevatedButton"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Override info -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardOverrideInfo"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                app:cardCornerRadius="10dp" android:layout_marginBottom="16dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="#FFF8E1">
+                <TextView android:id="@+id/tvOverriddenBy"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:padding="12dp" android:textSize="12sp" android:textColor="#E65100"/>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </ScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

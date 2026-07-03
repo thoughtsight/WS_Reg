@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WS Register</string>
+    <string name="action_logout">Logout</string>
+    <string name="action_settings">Settings</string>
+    <string name="new_jc">New Job Card</string>
+    <string name="locked">Locked</string>
+    <string name="section_locked_msg">This section is locked. Only Floor Supervisor or Admin can unlock.</string>
+</resources>

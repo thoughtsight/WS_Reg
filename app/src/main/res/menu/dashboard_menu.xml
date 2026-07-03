@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_reports"
+        android:title="Reports"
+        app:showAsAction="never"/>
+    <item
+        android:id="@+id/action_final_inspection"
+        android:title="Final Inspection"
+        android:visible="false"
+        app:showAsAction="never"/>
+    <item
+        android:id="@+id/action_intake"
+        android:title="Intake Bay"
+        app:showAsAction="never"/>
+    <item
+        android:id="@+id/action_logout"
+        android:title="@string/action_logout"
+        app:showAsAction="never"/>
+</menu>

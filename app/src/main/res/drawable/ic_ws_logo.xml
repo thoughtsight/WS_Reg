@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp" android:height="80dp"
+    android:viewportWidth="80" android:viewportHeight="80">
+    <!-- Circle background -->
+    <path android:fillColor="#1565C0"
+        android:pathData="M40,4C20.12,4 4,20.12 4,40C4,59.88 20.12,76 40,76C59.88,76 76,59.88 76,40C76,20.12 59.88,4 40,4Z"/>
+    <!-- Wrench icon -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M55.5,18.83l-7.07,7.07l3.54,3.54l7.07,-7.07C60.47,24.78 61,27.28 61,30c0,8.28 -6.72,15 -15,15c-1.37,0 -2.7,-0.19 -3.97,-0.53L25,61.5L18.5,55l17.03,-17.03C35.19,36.7 35,35.37 35,34c0,-8.28 6.72,-15 15,-15C52.72,19 55.22,19.53 55.5,18.83Z"/>
+</vector>
